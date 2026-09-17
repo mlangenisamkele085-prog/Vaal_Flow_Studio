@@ -1,0 +1,698 @@
+/* ===================================================================
+   VAAL FLOW STUDIO — Site-wide stylesheet
+   Built to the Website Project Proposal (Section 5): deep teal, warm
+   gold and cream palette; Montserrat headings over Lato body copy;
+   minimalist, airy, wave-guided layout; fixed top nav.
+   Shared across: Index, About Us, Services, Membership, Enquiry, Contact.
+   =================================================================== */
+
+:root {
+  /* -- Brand palette (from proposal 5.1) -- */
+  --teal:        #1A4C54;   /* headings, main text, buttons */
+  --teal-deep:   #123539;   /* footer, dark panels, hover */
+  --teal-tint:   #E9EFEE;   /* soft alternating section backgrounds */
+  --gold:        #C9A84C;   /* accents, icons, CTAs */
+  --gold-dark:   #A8863A;   /* CTA hover */
+  --gold-light:  #EFE4C4;   /* borders, hairlines, chips */
+  --cream:       #F9F6F0;   /* backgrounds, whitespace */
+  --white:       #FFFFFF;
+  --text:        #33413F;   /* body copy — softer than pure teal */
+
+  /* -- Type (from proposal 5.2) -- */
+  --font-heading: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --content-width: 1120px;
+  --nav-height: 84px;
+}
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-height); }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--teal);
+  margin: 0 0 0.6em;
+}
+
+h1 { font-weight: 700; }
+
+p { margin: 0 0 1em; max-width: 68ch; }
+
+ul { margin: 0; padding: 0; list-style: none; }
+
+a { color: var(--teal); text-decoration: none; }
+
+img { max-width: 100%; display: block; }
+
+b, strong { color: var(--teal); font-weight: 700; }
+
+em { font-style: italic; }
+
+:focus-visible {
+  outline: 2px solid var(--gold-dark);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* ---------- Wave divider (proposal 5.3: "flowing wave motifs") ---------- */
+.wave-divider {
+  display: block;
+  width: 100%;
+  height: 64px;
+  margin: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.wave-divider--cream-to-tint {
+  background-color: var(--teal-tint);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cpath d='M0,32 C200,64 400,0 600,24 C800,48 1000,8 1200,32 L1200,0 L0,0 Z' fill='%23F9F6F0'/%3E%3C/svg%3E");
+}
+
+.wave-divider--tint-to-cream {
+  background-color: var(--cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cpath d='M0,32 C200,64 400,0 600,24 C800,48 1000,8 1200,32 L1200,0 L0,0 Z' fill='%23E9EFEE'/%3E%3C/svg%3E");
+}
+
+/* ---------- Buttons / CTAs ---------- */
+.btn,
+#enquiry-form button,
+#membership-tiers a,
+#cta-section a,
+.call-to-action-btn a,
+#Yoga a,
+#personal-training a {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  padding: 0.9rem 2rem;
+  background: var(--gold);
+  color: var(--teal);
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover, .btn:focus-visible,
+#enquiry-form button:hover, #enquiry-form button:focus-visible,
+#membership-tiers a:hover, #membership-tiers a:focus-visible,
+#cta-section a:hover, #cta-section a:focus-visible,
+.call-to-action-btn a:hover, .call-to-action-btn a:focus-visible,
+#Yoga a:hover, #Yoga a:focus-visible,
+#personal-training a:hover, #personal-training a:focus-visible {
+  background: var(--gold-dark);
+  transform: translateY(-1px);
+}
+
+/* ---------- Header / fixed top nav (proposal 5.4) ---------- */
+body { padding-top: var(--nav-height); }
+
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0 clamp(1.5rem, 5vw, 4rem);
+  background: var(--cream);
+  border-bottom: 1px solid var(--gold-light);
+}
+
+header h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+nav a {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--teal);
+  position: relative;
+  padding-bottom: 4px;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+nav a:hover::after,
+nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Generic section rhythm ---------- */
+main > section,
+body > section {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 5vw, 3rem);
+}
+
+/* ---------- Index: hero ---------- */
+#hero {
+  max-width: none;
+  text-align: center;
+  padding: clamp(5rem, 12vw, 8rem) clamp(1.5rem, 5vw, 3rem);
+  background: linear-gradient(180deg, var(--teal-tint), var(--cream));
+}
+
+#hero h1 {
+  max-width: 18ch;
+  margin: 0 auto 0.6em;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+#hero p {
+  max-width: 52ch;
+  margin: 0 auto 2rem;
+  font-size: 1.1rem;
+}
+
+#hero a {
+  display: inline-block;
+  padding: 0.9rem 2.25rem;
+  background: var(--gold);
+  color: var(--teal);
+  font-weight: 700;
+  border-radius: 2px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#hero a:hover, #hero a:focus-visible {
+  background: var(--gold-dark);
+  transform: translateY(-1px);
+}
+
+/* ---------- Index: intro ---------- */
+#intro {
+  text-align: center;
+  max-width: 760px;
+}
+
+#intro p { margin-left: auto; margin-right: auto; }
+
+#intro em {
+  display: block;
+  margin-top: 1.5rem;
+  color: var(--gold-dark);
+  font-size: 1.1rem;
+}
+
+/* ---------- Index: quick links ---------- */
+#quick-links { text-align: center; }
+
+#quick-links h2 { margin-bottom: 2rem; }
+
+#quick-links ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  text-align: left;
+}
+
+#quick-links li {
+  background: var(--white);
+  border-top: 3px solid var(--gold);
+  padding: 2rem 1.75rem;
+}
+
+#quick-links h3 { font-size: 1.2rem; }
+
+#quick-links a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-weight: 700;
+  color: var(--gold-dark);
+  border-bottom: 1px solid var(--gold-dark);
+}
+
+/* ---------- Index: testimonial ---------- */
+#testimonial {
+  max-width: 760px;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--teal);
+  line-height: 1.5;
+}
+
+#testimonial p {
+  margin: 1rem auto 0;
+  max-width: none;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--gold-dark);
+}
+
+/* ---------- Shared: CTA band ---------- */
+#cta-section {
+  max-width: none;
+  text-align: center;
+  background: var(--teal);
+  padding: clamp(3.5rem, 7vw, 5.5rem) clamp(1.5rem, 5vw, 3rem);
+}
+
+#cta-section h2, #cta-section p { color: var(--cream); }
+#cta-section p { margin-left: auto; margin-right: auto; }
+
+/* ---------- Shared: page intro (Services / Enquiry / Membership / Contact) ---------- */
+#page-intro {
+  text-align: center;
+  max-width: 720px;
+}
+
+#page-intro p { margin-left: auto; margin-right: auto; }
+
+#page-intro em {
+  display: block;
+  margin-top: 1rem;
+  color: var(--gold-dark);
+}
+
+/* ---------- About Us ---------- */
+#hero-section {
+  text-align: center;
+  max-width: 760px;
+}
+
+#hero-section p { margin-left: auto; margin-right: auto; }
+
+.call-to-action-btn {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.call-to-action-btn a:nth-child(2) {
+  background: transparent;
+  color: var(--teal);
+  border: 1px solid var(--teal);
+}
+
+.call-to-action-btn a:nth-child(2):hover,
+.call-to-action-btn a:nth-child(2):focus-visible {
+  background: var(--teal);
+  color: var(--cream);
+}
+
+#studio-philosophy {
+  background: var(--teal-tint);
+  max-width: none;
+}
+
+#studio-philosophy > * {
+  max-width: var(--content-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#studio-philosophy ul {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+#studio-philosophy li {
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--gold);
+}
+
+#studio-philosophy em {
+  display: block;
+  color: var(--gold-dark);
+  margin-top: 1rem;
+}
+
+#brief-info { text-align: center; }
+
+#brief-info img {
+  margin: 0 auto 1.5rem;
+  border-radius: 2px;
+}
+
+#brief-info p { margin-left: auto; margin-right: auto; }
+
+main > p {
+  max-width: var(--content-width);
+  margin: 0 auto 3rem;
+  padding: 0 clamp(1.5rem, 5vw, 3rem);
+  text-align: center;
+}
+
+/* ---------- Services ---------- */
+#Yoga, #personal-training {
+  max-width: none;
+  background: var(--white);
+  text-align: center;
+}
+
+#Yoga > *, #personal-training > * { text-align: left; }
+#Yoga > a, #personal-training > a { text-align: center; }
+
+#Yoga > *, #personal-training > * {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#personal-training { background: var(--teal-tint); }
+
+#Yoga h3, #personal-training h3 {
+  margin-top: 1.75rem;
+  font-size: 1.1rem;
+  color: var(--gold-dark);
+}
+
+#Yoga ul, #personal-training ul {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+#Yoga li, #personal-training li {
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--gold-light);
+}
+
+#Yoga a, #personal-training a { margin-top: 1rem; }
+
+#why-choose-us { text-align: center; }
+
+#why-choose-us ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  text-align: left;
+  margin-top: 2rem;
+}
+
+#why-choose-us li {
+  padding: 1.5rem;
+  background: var(--white);
+  border-top: 3px solid var(--gold);
+}
+
+/* ---------- Membership ---------- */
+#membership-tiers {
+  max-width: var(--content-width);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+#membership-tiers > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 2.25rem 2rem 2.5rem;
+  background: var(--white);
+  border: 1px solid var(--gold-light);
+}
+
+#membership-tiers h2 { font-size: 1.4rem; }
+
+#membership-tiers .tagline {
+  margin: 0;
+  font-style: italic;
+  color: var(--gold-dark);
+  font-size: 0.95rem;
+}
+
+#membership-tiers .price {
+  margin: 0.25rem 0 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+#membership-tiers .price span {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--text);
+}
+
+#membership-tiers ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0.5rem 0 1rem;
+}
+
+#membership-tiers li {
+  padding-left: 1.35rem;
+  position: relative;
+  font-size: 0.95rem;
+}
+
+#membership-tiers li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+#membership-tiers a { margin-top: auto; text-align: center; }
+
+#membership-tiers #tier-source {
+  background: var(--teal);
+  border-color: var(--teal);
+  transform: translateY(-16px);
+  box-shadow: 0 20px 40px -24px rgba(18, 53, 57, 0.5);
+}
+
+#tier-source h2, #tier-source .price, #tier-source li { color: var(--cream); }
+#tier-source .tagline { color: var(--gold); }
+#tier-source .price span { color: var(--gold-light); }
+#tier-source li::before { background: var(--gold); }
+
+#tier-source .badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--teal);
+  background: var(--gold);
+  padding: 0.3rem 0.75rem;
+  align-self: flex-start;
+}
+
+/* ---------- Comparison table ---------- */
+#comparison-table { max-width: var(--content-width); }
+
+#comparison-table h2 { text-align: center; margin-bottom: 2rem; }
+
+#comparison-table table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+}
+
+#comparison-table th,
+#comparison-table td {
+  padding: 0.9rem 1.25rem;
+  text-align: left;
+  border-bottom: 1px solid var(--gold-light);
+  font-size: 0.95rem;
+}
+
+#comparison-table thead th {
+  background: var(--teal);
+  color: var(--cream);
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+#comparison-table tbody tr:nth-child(even) { background: var(--teal-tint); }
+
+#comparison-table tbody td:first-child {
+  font-weight: 700;
+  color: var(--teal);
+}
+
+#comparison-table th:last-child,
+#comparison-table td:last-child { background: rgba(201, 168, 76, 0.12); }
+
+#comparison-table thead th:last-child { background: var(--teal-deep); }
+
+/* ---------- Membership note ---------- */
+#membership-note { text-align: center; max-width: 720px; }
+
+#membership-note p { margin-left: auto; margin-right: auto; }
+
+/* ---------- Enquiry form ---------- */
+#enquiry-form {
+  max-width: 640px;
+  background: var(--white);
+  padding: clamp(2rem, 5vw, 3rem);
+  border-top: 3px solid var(--gold);
+}
+
+#enquiry-form h2 { text-align: center; }
+
+#enquiry-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+#enquiry-form label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--teal);
+  margin-bottom: -0.75rem;
+}
+
+#enquiry-form #required { color: var(--gold-dark); }
+
+#enquiry-form input,
+#enquiry-form select,
+#enquiry-form textarea {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--gold-light);
+  border-radius: 2px;
+  background: var(--cream);
+}
+
+#enquiry-form input:focus,
+#enquiry-form select:focus,
+#enquiry-form textarea:focus {
+  outline: none;
+  border-color: var(--gold-dark);
+}
+
+#enquiry-form textarea { resize: vertical; }
+
+#enquiry-form button {
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+#form-note {
+  text-align: center;
+  font-size: 0.85rem;
+  margin-top: 1.25rem;
+}
+
+/* ---------- Contact ---------- */
+#contact-details ul {
+  display: grid;
+  gap: 1rem;
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#contact-details a { font-weight: 700; border-bottom: 1px solid var(--gold); }
+
+#hours {
+  max-width: var(--content-width);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.hours-block {
+  background: var(--white);
+  padding: 2rem;
+  border-top: 3px solid var(--gold);
+}
+
+.hours-block ul { margin: 0.75rem 0; }
+.hours-block li { padding: 0.25rem 0; }
+
+/* ---------- Footer ---------- */
+footer {
+  background: var(--teal-deep);
+  color: var(--cream);
+  text-align: center;
+  padding: 2.5rem clamp(1.5rem, 5vw, 3rem);
+}
+
+footer p { max-width: none; margin: 0 0 0.5rem; }
+
+footer a { color: var(--gold); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  #quick-links ul,
+  #why-choose-us ul,
+  #membership-tiers,
+  #hours {
+    grid-template-columns: 1fr;
+  }
+  #tier-source { transform: none; }
+  #comparison-table table { font-size: 0.85rem; }
+  #comparison-table th, #comparison-table td { padding: 0.7rem 0.75rem; }
+}
+
+@media (max-width: 640px) {
+  header {
+    flex-direction: column;
+    height: auto;
+    padding: 1rem clamp(1.5rem, 5vw, 3rem);
+  }
+  :root { --nav-height: 128px; }
+  nav ul { justify-content: center; }
+}

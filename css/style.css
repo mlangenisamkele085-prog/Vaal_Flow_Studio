@@ -1,0 +1,689 @@
+/* ============================================
+   VAAL FLOW STUDIO - MAIN STYLESHEET
+   Based on Website_Project_Proposal.docx
+   Colour Scheme: Deep Teal (#1A4C54),
+                  Warm Gold (#C9A84C),
+                  Cream/Off-White (#F9F6F0)
+   Typography: Montserrat (headings),
+               Lato (body)
+   ============================================ */
+
+/* ---------- RESET & BASE ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 400;
+    color: #1A2C2E; /* dark neutral for readability */
+    background-color: #F9F6F0; /* Cream/Off-White */
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    color: #1A4C54; /* Deep Teal */
+    letter-spacing: -0.02em;
+}
+
+a {
+    color: #1A4C54;
+    text-decoration: none;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+a:hover {
+    color: #C9A84C; /* Warm Gold */
+    text-decoration: underline;
+}
+
+/* ---------- UTILITY ---------- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ---------- HEADER & NAVIGATION ---------- */
+header {
+    background-color: #1A4C54; /* Deep Teal */
+    padding: 1rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 4px solid #C9A84C; /* Warm Gold accent */
+}
+
+header h1 {
+    color: #F9F6F0; /* Cream/Off-White */
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+
+header h1 a {
+    color: #F9F6F0;
+    text-decoration: none;
+}
+
+header h1 a:hover {
+    color: #C9A84C;
+    text-decoration: none;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    color: #F9F6F0;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0.5rem 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #C9A84C;
+    border-bottom-color: #C9A84C;
+    text-decoration: none;
+}
+
+/* ---------- HERO SECTION (Homepage) ---------- */
+#hero {
+    background: linear-gradient(135deg, #1A4C54 0%, #2A6B74 100%);
+    color: #F9F6F0;
+    padding: 5rem 2rem;
+    text-align: center;
+    border-bottom: 6px solid #C9A84C;
+}
+
+#hero h1 {
+    color: #F9F6F0;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+#hero p {
+    font-size: 1.4rem;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    font-weight: 300;
+    color: #F9F6F0;
+}
+
+/* ---------- BUTTONS / CALL TO ACTION ---------- */
+.cta-btn, #hero a, .call-to-action-btn a, #cta-section a,
+#membership-tiers a, section#Yoga a, section#Personal-Trainer a {
+    display: inline-block;
+    background-color: #C9A84C; /* Warm Gold */
+    color: #1A4C54;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    padding: 0.9rem 2.2rem;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 2px solid #C9A84C;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+#hero a {
+    background-color: #C9A84C;
+    color: #1A4C54;
+    font-size: 1.2rem;
+    padding: 1rem 2.8rem;
+}
+
+.cta-btn:hover, #hero a:hover, .call-to-action-btn a:hover,
+#cta-section a:hover, #membership-tiers a:hover,
+section#Yoga a:hover, section#Personal-Trainer a:hover {
+    background-color: #1A4C54;
+    color: #F9F6F0;
+    border-color: #1A4C54;
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+/* ---------- SECTION COMMON STYLES ---------- */
+section {
+    padding: 3.5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+section h2:after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background-color: #C9A84C;
+}
+
+section#page-intro {
+    padding-top: 2rem;
+}
+
+/* ---------- INTRO SECTION (Home) ---------- */
+#intro {
+    text-align: center;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    margin: 2rem auto;
+    padding: 3rem 2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+}
+
+#intro h2:after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* ---------- QUICK LINKS (Home) ---------- */
+#quick-links ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+    list-style: none;
+    padding: 0;
+    margin-top: 2rem;
+}
+
+#quick-links ul li {
+    background-color: #FFFFFF;
+    padding: 2rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(26, 76, 84, 0.08);
+    border-top: 5px solid #C9A84C;
+    transition: transform 0.3s ease;
+}
+
+#quick-links ul li:hover {
+    transform: translateY(-6px);
+}
+
+#quick-links ul li h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: #1A4C54;
+}
+
+#quick-links ul li a {
+    font-weight: 600;
+    color: #C9A84C;
+    text-decoration: none;
+}
+
+#quick-links ul li a:hover {
+    color: #1A4C54;
+    text-decoration: underline;
+}
+
+/* ---------- TESTIMONIAL ---------- */
+#testimonial {
+    background-color: #1A4C54;
+    color: #F9F6F0;
+    padding: 3rem 2rem;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 1.6rem;
+    font-style: italic;
+    margin: 2rem auto;
+    box-shadow: 0 6px 24px rgba(26, 76, 84, 0.15);
+}
+
+#testimonial p {
+    margin-top: 1rem;
+    font-style: normal;
+    font-weight: 300;
+    font-size: 1rem;
+    color: #C9A84C;
+}
+
+/* ---------- CTA SECTION ---------- */
+#cta-section {
+    text-align: center;
+    background: linear-gradient(135deg, #F9F6F0 0%, #E8E2D6 100%);
+    padding: 4rem 2rem;
+    border-radius: 12px;
+    margin: 2rem auto;
+    border: 1px solid #D4CDBC;
+}
+
+#cta-section h2 {
+    color: #1A4C54;
+}
+
+#cta-section h2:after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* ---------- ABOUT PAGE ---------- */
+#studio-philosophy {
+    background-color: #FFFFFF;
+    padding: 2.5rem;
+    border-radius: 12px;
+    margin: 2rem 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+#studio-philosophy ul {
+    list-style: none;
+    padding: 0;
+}
+
+#studio-philosophy ul li {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #EDE8DE;
+}
+
+#studio-philosophy ul li:last-child {
+    border-bottom: none;
+}
+
+#brief-info .summary-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: center;
+    background-color: #FFFFFF;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+
+#brief-info .summary-content img {
+    border-radius: 12px;
+    border: 3px solid #C9A84C;
+    max-width: 100%;
+    height: auto;
+}
+
+/* ---------- SERVICES PAGE ---------- */
+section#Yoga, section#Personal-Trainer, section#why-choose-us {
+    background-color: #FFFFFF;
+    padding: 2.5rem;
+    border-radius: 12px;
+    margin: 2rem 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+section#Yoga h3, section#Personal-Trainer h3 {
+    margin-top: 1.8rem;
+    color: #1A4C54;
+    border-left: 5px solid #C9A84C;
+    padding-left: 1rem;
+}
+
+section#Yoga ul, section#Personal-Trainer ul, section#why-choose-us ul {
+    list-style: none;
+    padding: 0;
+}
+
+section#Yoga ul li, section#Personal-Trainer ul li, section#why-choose-us ul li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #F0EBE0;
+}
+
+section#Yoga ul li:last-child, section#Personal-Trainer ul li:last-child,
+section#why-choose-us ul li:last-child {
+    border-bottom: none;
+}
+
+/* ---------- MEMBERSHIP PAGE ---------- */
+#membership-tiers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+#membership-tiers div {
+    background-color: #FFFFFF;
+    padding: 2rem 1.8rem;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(26, 76, 84, 0.08);
+    border-top: 8px solid #C9A84C;
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+#membership-tiers div:hover {
+    transform: translateY(-8px);
+}
+
+#membership-tiers div h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.2rem;
+}
+
+#membership-tiers div p {
+    margin: 0.5rem 0;
+}
+
+#membership-tiers div ul {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+    flex-grow: 1;
+}
+
+#membership-tiers div ul li {
+    padding: 0.4rem 0;
+    border-bottom: 1px solid #EDE8DE;
+    font-size: 0.95rem;
+}
+
+#membership-tiers div ul li:last-child {
+    border-bottom: none;
+}
+
+#membership-tiers div a {
+    align-self: flex-start;
+    margin-top: 1rem;
+}
+
+#tier-source {
+    border-top-color: #1A4C54;
+    position: relative;
+}
+
+#tier-source:before {
+    content: "MOST POPULAR";
+    background-color: #C9A84C;
+    color: #1A4C54;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    padding: 0.3rem 1rem;
+    border-radius: 50px;
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+#comparison-table {
+    overflow-x: auto;
+    background-color: #FFFFFF;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    margin: 2rem 0;
+}
+
+#comparison-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+#comparison-table th {
+    background-color: #1A4C54;
+    color: #F9F6F0;
+    padding: 0.8rem 1rem;
+    text-align: left;
+    font-family: 'Montserrat', sans-serif;
+}
+
+#comparison-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid #EDE8DE;
+}
+
+#comparison-table tr:nth-child(even) {
+    background-color: #F9F6F0;
+}
+
+#comparison-table tr:hover {
+    background-color: #EDE8DE;
+}
+
+#membership-note {
+    background-color: #1A4C54;
+    color: #F9F6F0;
+    padding: 2.5rem;
+    border-radius: 12px;
+    margin: 2rem 0;
+}
+
+#membership-note h3 {
+    color: #C9A84C;
+    margin-top: 0;
+}
+
+#membership-note a {
+    color: #C9A84C;
+    font-weight: 600;
+}
+
+#membership-note a:hover {
+    color: #F9F6F0;
+}
+
+/* ---------- ENQUIRY / CONTACT PAGE ---------- */
+#enquiry-form {
+    background-color: #FFFFFF;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    margin: 2rem 0;
+}
+
+#enquiry-form form {
+    display: grid;
+    gap: 1.2rem;
+}
+
+#enquiry-form label {
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    color: #1A4C54;
+}
+
+#enquiry-form input, #enquiry-form select, #enquiry-form textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1.5px solid #D4CDBC;
+    border-radius: 8px;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    background-color: #F9F6F0;
+    transition: border-color 0.3s ease;
+}
+
+#enquiry-form input:focus, #enquiry-form select:focus, #enquiry-form textarea:focus {
+    border-color: #C9A84C;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.2);
+}
+
+#enquiry-form #required {
+    color: #B22222;
+    font-weight: 700;
+}
+
+#enquiry-form button {
+    background-color: #C9A84C;
+    color: #1A4C54;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    padding: 0.9rem 2rem;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    width: fit-content;
+}
+
+#enquiry-form button:hover {
+    background-color: #1A4C54;
+    color: #F9F6F0;
+}
+
+#form-note {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #5A6B6D;
+}
+
+/* ---------- CONTACT PAGE ---------- */
+#contact-details {
+    background-color: #FFFFFF;
+    padding: 2.5rem;
+    border-radius: 12px;
+    margin: 2rem 0;
+}
+
+#contact-details ul {
+    list-style: none;
+    padding: 0;
+}
+
+#contact-details ul li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #EDE8DE;
+}
+
+#contact-details ul li:last-child {
+    border-bottom: none;
+}
+
+#contact-details a {
+    color: #1A4C54;
+    font-weight: 600;
+}
+
+#contact-details a:hover {
+    color: #C9A84C;
+}
+
+#operating-hours {
+    background-color: #1A4C54;
+    color: #F9F6F0;
+    padding: 2rem;
+    border-radius: 12px;
+    margin: 2rem 0;
+}
+
+#operating-hours h3 {
+    color: #C9A84C;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    background-color: #1A4C54;
+    color: #F9F6F0;
+    text-align: center;
+    padding: 2rem;
+    border-top: 4px solid #C9A84C;
+    margin-top: 3rem;
+}
+
+footer a {
+    color: #C9A84C;
+    font-weight: 600;
+}
+
+footer a:hover {
+    color: #F9F6F0;
+    text-decoration: underline;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.5rem;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: center;
+    }
+
+    #hero h1 {
+        font-size: 2.5rem;
+    }
+
+    #hero p {
+        font-size: 1.1rem;
+    }
+
+    #quick-links ul {
+        grid-template-columns: 1fr;
+    }
+
+    #membership-tiers {
+        grid-template-columns: 1fr;
+    }
+
+    #tier-source:before {
+        right: 10px;
+        font-size: 0.6rem;
+    }
+
+    section#Yoga, section#Personal-Trainer, section#why-choose-us {
+        padding: 1.5rem;
+    }
+
+    #enquiry-form {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #hero h1 {
+        font-size: 2rem;
+    }
+
+    .cta-btn, #hero a, #cta-section a {
+        padding: 0.7rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    #comparison-table {
+        font-size: 0.8rem;
+    }
+
+    #comparison-table th, #comparison-table td {
+        padding: 0.5rem 0.6rem;
+    }
+}
